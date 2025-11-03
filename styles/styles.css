@@ -1,0 +1,242 @@
+/* ======== ESTILOS GENERALES ======== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: #f0f0f0;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.6;
+}
+
+/* ======== EFECTO DE FONDO SUAVE ======== */
+body::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at center,
+    rgba(139, 0, 0, 0.25),
+    transparent 70%
+  );
+  animation: moverFondo 10s infinite alternate ease-in-out;
+  z-index: 0;
+}
+
+@keyframes moverFondo {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(10%, 10%);
+  }
+}
+
+/* ======== ENCABEZADO ======== */
+header {
+  background: rgba(139, 0, 0, 0.85);
+  color: white;
+  text-align: center;
+  padding: 40px 10px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
+  position: relative;
+  z-index: 1;
+  border-bottom: 2px solid #a00000;
+}
+
+header h1 {
+  font-size: 2.6em;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(255, 80, 80, 0.6);
+  animation: aparecer 1.2s ease;
+}
+
+header p {
+  margin-top: 5px;
+  font-size: 1.1em;
+  opacity: 0.9;
+  animation: aparecer 1.8s ease;
+}
+
+/* ======== BIENVENIDA ======== */
+.bienvenida {
+  max-width: 900px;
+  margin: 70px auto;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 40px 30px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  z-index: 1;
+}
+
+.bienvenida:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 40px rgba(139, 0, 0, 0.5);
+}
+
+.bienvenida h2 {
+  font-size: 2em;
+  color: #ff4d4d;
+  text-shadow: 0 0 12px rgba(255, 77, 77, 0.6);
+  margin-bottom: 15px;
+}
+
+/* ======== TEMAS ======== */
+.temas {
+  max-width: 850px;
+  margin: 50px auto;
+  padding-bottom: 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.tema {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 25px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s ease;
+}
+
+.tema:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 35px rgba(139, 0, 0, 0.4);
+}
+
+.tema-titulo {
+  margin: 0;
+  background: linear-gradient(90deg, #8b0000, #5c0000);
+  color: #fff;
+  padding: 20px 25px;
+  font-size: 1.4em;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.4s ease;
+}
+
+.tema-titulo:hover {
+  background: linear-gradient(90deg, #a80000, #700000);
+}
+
+.tema-titulo::after {
+  content: "▼";
+  position: absolute;
+  right: 25px;
+  top: 22px;
+  font-size: 0.9em;
+  transition: transform 0.4s;
+}
+
+.tema.activo .tema-titulo::after {
+  transform: rotate(-180deg);
+}
+
+.tema-contenido {
+  max-height: 0;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0 25px;
+  color: #ddd;
+  font-size: 1.05em;
+  transition: max-height 0.6s ease, padding 0.4s ease;
+}
+
+.tema-contenido p {
+  margin: 20px 0;
+  line-height: 1.7;
+}
+
+.tema.activo .tema-contenido {
+  max-height: 700px;
+  padding: 25px;
+}
+
+/* ======== FOOTER ======== */
+footer {
+  background: #111;
+  color: #bbb;
+  text-align: center;
+  padding: 30px;
+  border-top: 2px solid #8b0000;
+  font-size: 0.95em;
+  letter-spacing: 0.5px;
+  z-index: 1;
+  position: relative;
+}
+
+/* ======== ANIMACIONES ======== */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ======== SCROLLBAR ======== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #8b0000;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #a00000;
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.8em;
+  }
+
+  .bienvenida {
+    margin: 40px 15px;
+    padding: 30px 20px;
+  }
+
+  .tema-titulo {
+    font-size: 1.2em;
+    padding: 18px;
+  }
+
+  .tema-contenido {
+    font-size: 0.95em;
+  }
+}
